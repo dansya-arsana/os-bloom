@@ -24,7 +24,7 @@ def test_dashboard_shape_on_empty_store(tmp_path):
         "fx", "sectors",
     }
     assert [t["id"] for t in body["panels"]["cycle"]["tabs"]] == [
-        "risk", "econ", "credit", "profit", "pos",
+        "gold", "risk", "econ", "credit", "profit", "pos",
     ]
 
 

@@ -52,7 +52,8 @@ def build() -> tuple[FastAPI, AsyncIOScheduler]:
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
     app, _scheduler = build()
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    # BIND_HOST/BIND_PORT: Radar runs it behind itself on 127.0.0.1 (docker keeps the 0.0.0.0:8000 default)
+    uvicorn.run(app, host=os.environ.get("BIND_HOST", "0.0.0.0"), port=int(os.environ.get("BIND_PORT", "8000")))
 
 
 if __name__ == "__main__":

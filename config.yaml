@@ -154,8 +154,25 @@ cycle_series:      # market-cycle series (spec 2026-08-24); exactly one source k
   - { id: cot-crude,    name: "Crude net non-commercial",  unit: contracts, cftc: "067651" }
   - { id: cot-usd,      name: "USD idx net non-commercial",unit: contracts, cftc: "098662" }
   - { id: cot-gbp,      name: "GBP net non-commercial",    unit: contracts, cftc: "096742" }
+  - { id: cot-gold,     name: "Gold net non-commercial",   unit: contracts, cftc: "088691" }
+  - { id: cot-silver,   name: "Silver net non-commercial", unit: contracts, cftc: "084691" }
 
 cycle_tabs:        # layout only; rows reference cycle_series ids
+  - id: gold
+    label: GOLD
+    panels:
+      - title: "GOLD DRIVERS"
+        rows:
+          - { series: real-10y,      overlay: usd-broad }
+          - { series: breakeven-10y }
+          - { series: usd-broad }
+          - { series: vix }
+          - { series: gold-silver }
+          - { series: t10y2y }
+      - title: "GOLD POSITIONING"
+        rows:
+          - { series: cot-gold,      overlay: real-10y }
+          - { series: cot-silver }
   - id: risk
     label: RISK
     panels:

@@ -98,6 +98,7 @@ def test_cycle_config():
     assert by_id["ism-pmi"].dbnomics == "ISM/pmi/pm"
     assert by_id["oecd-cli-us"].oecd.endswith("/USA.M.LI...AA...H")
     assert by_id["cot-vix"].cftc == "1170E1"
+    assert by_id["cot-gold"].cftc == "088691"
     assert by_id["pc-total"].cboe == "TOTAL PUT/CALL RATIO"
     assert by_id["aaii-spread"].aaii == "bull_bear_spread"
     assert by_id["spw-spx"].yahoo_ratio == ["RSP", "SPY"]
@@ -109,7 +110,7 @@ def test_cycle_config():
         assert sum(x is not None for x in sources) == 1, s.id
     # every tab row references an existing series; overlays too
     tabs = {t.id: t for t in cfg.cycle_tabs}
-    assert list(tabs) == ["risk", "econ", "credit", "profit", "pos"]
+    assert list(tabs) == ["gold", "risk", "econ", "credit", "profit", "pos"]
     for t in cfg.cycle_tabs:
         assert t.label == t.id.upper()
         for p in t.panels:
